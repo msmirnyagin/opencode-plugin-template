@@ -37,7 +37,7 @@ const git = (...args: string[]) => {
 }
 git("add", join(dir, "package.json"))
 git("commit", "-m", `${name}@${version}`)
-git("tag", `${name}@v${version}`)
+git("tag", "-a", `${name}@v${version}`, "-m", `${name}@${version}`)
 
 console.log(`\nTagged ${name}@v${version}. Publish with:\n  git push --follow-tags`)
 
