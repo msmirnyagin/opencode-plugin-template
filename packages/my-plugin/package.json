@@ -14,7 +14,7 @@
     "typecheck": "effect-tsgo tsc --noEmit",
     "test": "bun test",
     "check": "bun run typecheck && bun test",
-    "check:pack": "bun scripts/check-pack.ts",
+    "check:pack": "bun ../../scripts/check-pack.ts",
     "prepublishOnly": "bun run check"
   },
   "peerDependencies": {

@@ -1,10 +1,11 @@
-// Packs the plugin, installs the tarball into a temporary project and imports it,
-// the way OpenCode installs and loads a published package. Run with `bun run check:pack`.
+// Packs the package in the current directory, installs the tarball into a temporary project
+// and imports it, the way OpenCode installs and loads a published package. Each package
+// runs it through its `check:pack` script (bun run --filter <package> check:pack).
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
-const root = join(import.meta.dir, "..")
+const root = process.cwd()
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 const dir = mkdtempSync(join(tmpdir(), "opencode-plugin-pack-"))
 
@@ -22,8 +23,9 @@ try {
   writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "consumer", private: true, type: "module" }))
   // Bun installs the peer dependencies next to the plugin, as the host provides them at runtime.
   run(["bun", "add", tarball], dir)
-  copyFileSync(join(root, "scripts", "check-packed-entry.ts"), join(dir, "check.ts"))
+  copyFileSync(join(import.meta.dir, "check-packed-entry.ts"), join(dir, "check.ts"))
   run(["bun", "check.ts", pkg.name], dir)
 } finally {
   rmSync(dir, { recursive: true, force: true })
 }
+

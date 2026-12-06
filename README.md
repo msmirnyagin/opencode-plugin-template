@@ -7,6 +7,7 @@
 | Пакет | Что делает |
 | --- | --- |
 | [`opencode-my-plugin`](packages/my-plugin) | Tool `my_greeting` и опция `salutation`. Это заготовка — переименуйте под свою задачу. |
+| [`opencode-second-plugin`](packages/second-plugin) | Tool `second_hello`. Минимальная вторая заготовка. |
 
 ## Разработка
 

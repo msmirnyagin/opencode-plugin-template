@@ -22,6 +22,18 @@
         "effect": "^4.0.1",
       },
     },
+    "packages/second-plugin": {
+      "name": "opencode-second-plugin",
+      "version": "0.1.0",
+      "devDependencies": {
+        "@opencode/plugin": "2.4.4",
+        "effect": "4.1.0",
+      },
+      "peerDependencies": {
+        "@opencode/plugin": "^2.4.4",
+        "effect": "^4.0.1",
+      },
+    },
   },
   "packages": {
     "@ai-sdk/provider": ["@ai-sdk/provider@3.0.19", "", { "dependencies": { "json-schema": "^0.4.0" } }, "sha512-5lWq7zSfRaU5ylDESn3sDQjgGl2AI1vjZKO/6JY3aFW70ct4zcP1kN+ZUYOuTXr28fVsYbyu2YFhddLdIgQFZQ=="],
@@ -413,6 +425,8 @@
     "open": ["open@11.0.4", "", { "dependencies": { "default-browser": "^5.5.1", "define-lazy-prop": "^3.0.0", "is-in-ssh": "^1.0.0", "is-inside-container": "^1.0.0", "powershell-utils": "^0.2.1", "wsl-utils": "^1.0.0" } }, "sha512-++Zlftm0kVLPmzC06t6epuWmcRMDbI4z5P3NNX979WA/k23+NtSOynEGzsVfZwguKw2mi5umVgnBlJQMwRz4Pg=="],
 
     "opencode-my-plugin": ["opencode-my-plugin@workspace:packages/my-plugin"],
+
+    "opencode-second-plugin": ["opencode-second-plugin@workspace:packages/second-plugin"],
 
     "p-map": ["p-map@7.1.1", "", {}, "sha512-6Lh3jQPLthYujSrlw6ccWXBGZTkoTCz27Hd92g79LH/kjAbgoEu0t442cCCNbegPSJsA0lwDX8z0bcKtkpA32g=="],
 
