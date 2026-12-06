@@ -19,5 +19,6 @@ jobs:
           bun-version-file: .bun-version
       - run: bun install --frozen-lockfile
       - run: bun run check
-      # The published artifact, not the checkout: what users and OpenCode will install.
+      # The published artifacts, not the checkout: what users and OpenCode will install.
       - run: bun run check:pack
+

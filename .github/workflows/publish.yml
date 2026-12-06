@@ -2,7 +2,7 @@ name: Publish
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["*@v*"]
 
 permissions:
   contents: read
@@ -22,9 +22,12 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: bun install --frozen-lockfile
-      - run: bun run check
-      - name: Tag matches package.json
-        run: test "v$(bun -e 'process.stdout.write(require("./package.json").version)')" = "$GITHUB_REF_NAME"
+      - name: Resolve the package from the tag
+        id: target
+        run: bun scripts/resolve-tag.ts "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+      - run: bun run --filter '${{ steps.target.outputs.name }}' check
       - run: npm publish --provenance --access public
+        working-directory: ${{ steps.target.outputs.dir }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+

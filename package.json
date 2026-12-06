@@ -1,31 +1,20 @@
 {
-  "name": "opencode-my-plugin",
-  "version": "0.1.0",
-  "description": "OpenCode plugin written with Effect",
-  "license": "MIT",
+  "name": "opencode-plugin-template",
+  "private": true,
   "type": "module",
-  "exports": {
-    ".": "./src/index.ts"
-  },
-  "files": [
-    "src"
+  "workspaces": [
+    "packages/*"
   ],
   "scripts": {
-    "typecheck": "effect-tsgo tsc --noEmit",
-    "test": "bun test",
-    "check": "bun run typecheck && bun test",
-    "check:pack": "bun scripts/check-pack.ts",
-    "prepublishOnly": "bun run check"
-  },
-  "peerDependencies": {
-    "@opencode/plugin": "^2.4.4",
-    "effect": "^4.0.1"
+    "typecheck": "effect-tsgo tsc --noEmit && bun run --filter './packages/*' typecheck",
+    "test": "bun run --filter './packages/*' test",
+    "check": "bun run typecheck && bun run test",
+    "check:pack": "bun run --filter './packages/*' check:pack",
+    "release": "bun scripts/release.ts"
   },
   "devDependencies": {
     "@effect/tsgo": "0.74.4",
-    "@opencode/plugin": "2.4.4",
     "@types/bun": "1.4.5",
-    "effect": "4.1.0",
     "typescript": "7.0.2"
   }
 }
