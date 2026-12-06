@@ -6,7 +6,7 @@
 
 - Менеджер пакетов — только Bun (версия в `.bun-version`). `npm install` создаёт лишний `package-lock.json` рядом с `bun.lock`.
 - `bun run check` — typecheck и тесты во всех пакетах; то же запускает CI.
-- `bun run --filter opencode-my-plugin check` — один пакет. Внутри пакета — `bun test test/plugin.test.ts` или `bun test -t salutation`.
+- `bun run --filter @msmirnyagin/opencode-my-plugin check` — один пакет. Внутри пакета — `bun test test/plugin.test.ts` или `bun test -t salutation`.
 - `bun run check:pack` — упаковывает пакеты, ставит tarball в чистую папку и импортирует его. Ловит то, чего не видно в checkout'е, например файл, забытый в `files`. Запускать после правок `package.json` и добавления файлов в `src`.
 - `bun run release <пакет> patch|minor|major|x.y.z` — поднимает версию пакета, коммитит и ставит тег `<пакет>@v<версия>`.
 

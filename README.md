@@ -6,8 +6,8 @@
 
 | Пакет | Что делает |
 | --- | --- |
-| [`opencode-my-plugin`](packages/my-plugin) | Tool `my_greeting` и опция `salutation`. Это заготовка — переименуйте под свою задачу. |
-| [`opencode-second-plugin`](packages/second-plugin) | Tool `second_hello`. Минимальная вторая заготовка. |
+| [`@msmirnyagin/opencode-my-plugin`](packages/my-plugin) | Tool `my_greeting` и опция `salutation`. Это заготовка — переименуйте под свою задачу. |
+| [`@msmirnyagin/opencode-second-plugin`](packages/second-plugin) | Tool `second_hello`. Минимальная вторая заготовка. |
 
 ## Разработка
 
@@ -22,7 +22,7 @@ bun run check:pack   # упаковывает каждый пакет, став�
 `check` и `check:pack` — это `bun run --filter './packages/*' ...`: одноимённый скрипт выполняется во всех пакетах. Один пакет — так:
 
 ```sh
-bun run --filter opencode-my-plugin check
+bun run --filter @msmirnyagin/opencode-my-plugin check
 ```
 
 ## Добавить плагин
@@ -36,13 +36,13 @@ bun run --filter opencode-my-plugin check
 ## Установка
 
 ```sh
-opencode plugin add opencode-my-plugin
+opencode plugin add @msmirnyagin/opencode-my-plugin
 ```
 
 или в `opencode.json(c)`:
 
 ```jsonc
-{ "$schema": "https://opencode.ai/config.json", "plugins": [{ "package": "opencode-my-plugin", "options": { "salutation": "Hi" } }] }
+{ "$schema": "https://opencode.ai/config.json", "plugins": [{ "package": "@msmirnyagin/opencode-my-plugin", "options": { "salutation": "Hi" } }] }
 ```
 
 Без публикации можно указать путь к папке пакета: `"plugins": ["/absolute/path/to/packages/my-plugin"]`.
@@ -57,10 +57,10 @@ opencode plugin add opencode-my-plugin
 
 ## Релиз
 
-Версии у пакетов независимые. Тег — `<имя-пакета>@v<версия>`, например `opencode-my-plugin@v0.2.0`.
+Версии у пакетов независимые. Тег — `<имя-пакета>@v<версия>`, например `@msmirnyagin/opencode-my-plugin@v0.2.0`.
 
 ```sh
-bun run release opencode-my-plugin patch   # или minor / major / 1.2.3
+bun run release @msmirnyagin/opencode-my-plugin patch   # или minor / major / 1.2.3
 git push --follow-tags
 ```
 

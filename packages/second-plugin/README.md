@@ -1,4 +1,4 @@
-# opencode-second-plugin
+# @msmirnyagin/opencode-second-plugin
 
 Минимальная заготовка второго плагина для [OpenCode](https://opencode.ai/docs/build/plugins) на [Effect](https://effect.website). Часть монорепо [`opencode-plugin-template`](../../README.md).
 
@@ -12,8 +12,8 @@
 
 ```sh
 bun install
-bun run --filter opencode-second-plugin check
-bun run --filter opencode-second-plugin check:pack
+bun run --filter @msmirnyagin/opencode-second-plugin check
+bun run --filter @msmirnyagin/opencode-second-plugin check:pack
 ```
 
 Это заготовка: переименуйте `name`, `id` плагина и namespace в `src/index.ts`.

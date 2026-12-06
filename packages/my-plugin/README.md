@@ -1,4 +1,4 @@
-# opencode-my-plugin
+# @msmirnyagin/opencode-my-plugin
 
 Плагин для [OpenCode](https://opencode.ai/docs/build/plugins) на [Effect](https://effect.website). Часть монорепо [`opencode-plugin-template`](../../README.md), публикуется отдельным пакетом.
 
@@ -10,13 +10,13 @@
 ## Установка
 
 ```sh
-opencode plugin add opencode-my-plugin
+opencode plugin add @msmirnyagin/opencode-my-plugin
 ```
 
 или в `opencode.json(c)`:
 
 ```jsonc
-{ "$schema": "https://opencode.ai/config.json", "plugins": [{ "package": "opencode-my-plugin", "options": { "salutation": "Hi" } }] }
+{ "$schema": "https://opencode.ai/config.json", "plugins": [{ "package": "@msmirnyagin/opencode-my-plugin", "options": { "salutation": "Hi" } }] }
 ```
 
 ## Разработка
@@ -25,8 +25,8 @@ opencode plugin add opencode-my-plugin
 
 ```sh
 bun install
-bun run --filter opencode-my-plugin check        # typecheck с диагностикой Effect и тесты
-bun run --filter opencode-my-plugin check:pack   # упаковывает пакет и импортирует его в чистой папке
+bun run --filter @msmirnyagin/opencode-my-plugin check        # typecheck с диагностикой Effect и тесты
+bun run --filter @msmirnyagin/opencode-my-plugin check:pack   # упаковывает пакет и импортирует его в чистой папке
 ```
 
 Typecheck делает `@effect/tsgo`: это TypeScript 7 плюс диагностика Effect. Например, забытый `yield*` перед `ctx.tool.transform(...)` становится ошибкой. Без него tool просто не регистрируется, а обычный TypeScript этого не замечает. Чтобы видеть ту же диагностику в редакторе, настройте Effect LSP командой `bunx effect-tsgo setup`.
@@ -42,7 +42,7 @@ Typecheck делает `@effect/tsgo`: это TypeScript 7 плюс диагно
 Версии независимые. Из корня монорепо:
 
 ```sh
-bun run release opencode-my-plugin patch   # или minor / major / 1.2.3
+bun run release @msmirnyagin/opencode-my-plugin patch   # или minor / major / 1.2.3
 git push --follow-tags
 ```
 

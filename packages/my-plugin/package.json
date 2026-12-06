@@ -1,5 +1,5 @@
 {
-  "name": "opencode-my-plugin",
+  "name": "@msmirnyagin/opencode-my-plugin",
   "version": "0.1.0",
   "description": "OpenCode plugin written with Effect",
   "license": "MIT",
@@ -24,5 +24,8 @@
   "devDependencies": {
     "@opencode/plugin": "2.4.4",
     "effect": "4.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
